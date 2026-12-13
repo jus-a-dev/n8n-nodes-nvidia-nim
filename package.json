@@ -1,0 +1,68 @@
+{
+	"name": "n8n-nodes-nvidia-nim-chat-model",
+	"version": "0.1.0",
+	"description": "n8n community node: use NVIDIA NIM models (build.nvidia.com or self-hosted NIM) as the chat model for AI Agent, LLM chain and other AI nodes",
+	"license": "MIT",
+	"homepage": "https://github.com/jus-a-dev/n8n-nodes-nvidia-nim#readme",
+	"bugs": {
+		"url": "https://github.com/jus-a-dev/n8n-nodes-nvidia-nim/issues"
+	},
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"nvidia",
+		"nim",
+		"nvidia-nim",
+		"llm",
+		"chat-model",
+		"ai-agent"
+	],
+	"author": {
+		"name": "Dev Nirwal",
+		"email": "devnirwal16@gmail.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/jus-a-dev/n8n-nodes-nvidia-nim.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test test/*.test.js",
+		"test:live": "npm run build && node --test test/live.test.js",
+		"test:e2e": "bash test/e2e/run.sh",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"aiNodeSdkVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/NvidiaNimApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/NvidiaNimChatModel/NvidiaNimChatModel.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/ai-node-sdk": "1.5.5",
+		"@n8n/node-cli": "1.5.5",
+		"eslint": "9.32.0",
+		"n8n-workflow": "3.5.3",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"@n8n/ai-node-sdk": "*",
+		"n8n-workflow": "*"
+	}
+}
