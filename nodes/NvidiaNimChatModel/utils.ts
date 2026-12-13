@@ -1,7 +1,10 @@
-/** Strip trailing slashes so `${baseUrl}/models` never contains `//`. */
+/**
+ * Strip trailing slashes so `${baseUrl}/models` never contains `//`, and a pasted
+ * `.../chat/completions` endpoint, so the base URL is the OpenAI-compatible root (e.g. `.../v1`).
+ */
 export function normalizeBaseUrl(url: string | undefined, fallback: string): string {
 	const value = (url ?? '').trim() || fallback;
-	return value.replace(/\/+$/, '');
+	return value.replace(/\/+$/, '').replace(/\/chat\/completions$/i, '').replace(/\/+$/, '');
 }
 
 /**

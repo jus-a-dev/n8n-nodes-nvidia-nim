@@ -70,7 +70,9 @@ Releases are published to npm from GitHub Actions with [npm provenance](https://
 
 ## Version history
 
-- **0.1.0**: first release. Chat model node with a live model picker, NVIDIA-hosted and self-hosted NIM support, and a credential test that validates the key.
+See [CHANGELOG.md](CHANGELOG.md) and the [GitHub releases](https://github.com/jus-a-dev/n8n-nodes-nvidia-nim/releases).
+
+Each release is also mirrored to GitHub Packages as `@jus-a-dev/n8n-nodes-nvidia-nim-chat-model`, which makes it show in this repository's Packages sidebar. Install from npm (`n8n-nodes-nvidia-nim-chat-model`), not from the mirror.
 
 ## License
 

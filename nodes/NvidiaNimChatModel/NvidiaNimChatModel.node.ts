@@ -6,7 +6,7 @@ import type {
 	INodeTypeDescription,
 	ISupplyDataFunctions,
 } from 'n8n-workflow';
-import { NodeConnectionTypes } from 'n8n-workflow';
+import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 import { supplyModel } from '@n8n/ai-node-sdk';
 
 import { NVIDIA_NIM_DEFAULT_URL } from '../../credentials/NvidiaNimApi.credentials';
@@ -182,6 +182,12 @@ export class NvidiaNimChatModel implements INodeType {
 						json: true,
 					},
 				);
+				if (!response || !Array.isArray((response as { data?: unknown }).data)) {
+					throw new NodeOperationError(
+						this.getNode(),
+						'The endpoint did not return a model list. Check the Base URL in the credential: it should be the OpenAI-compatible root, usually ending in /v1.',
+					);
+				}
 				return {
 					results: chatModelOptions(modelIdsFrom(response), filter).map((id) => ({
 						name: id,

@@ -51,7 +51,7 @@ export class NvidiaNimApi implements ICredentialType {
 	test: ICredentialTestRequest = {
 		request: {
 			method: 'GET',
-			url: '={{ /^https:\\/\\/integrate\\.api\\.nvidia\\.com/.test(($credentials.url || "").trim()) ? "https://api.nvcf.nvidia.com/v2/nvcf/functions" : ($credentials.url || "").trim().replace(/\\/+$/, "") + "/models" }}',
+			url: '={{ /^https:\\/\\/integrate\\.api\\.nvidia\\.com(\\/|$)/i.test(($credentials.url || "").trim()) ? "https://api.nvcf.nvidia.com/v2/nvcf/functions" : ($credentials.url || "").trim().replace(/\\/+$/, "") + "/models" }}',
 		},
 	};
 

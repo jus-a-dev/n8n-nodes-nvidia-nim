@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -38,8 +41,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     if: github.event_name == 'push'
-    env:
-      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -47,9 +48,28 @@ jobs:
           node-version: 'lts/*'
           cache: 'npm'
       - run: npm ci --ignore-scripts
+
+      # The key is only exposed to the steps that call the NVIDIA API, not to npm or setup-node.
+      - name: Check for NVIDIA_API_KEY
+        id: key
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          if [ -n "$NVIDIA_API_KEY" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Live tests skipped::NVIDIA_API_KEY is not set, so the live API and end-to-end tests did not run."
+          fi
+
       - name: Live API tests
-        if: env.NVIDIA_API_KEY != ''
+        if: steps.key.outputs.present == 'true'
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: npm run test:live
+
       - name: End-to-end test in n8n
-        if: env.NVIDIA_API_KEY != ''
+        if: steps.key.outputs.present == 'true'
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: npm run test:e2e

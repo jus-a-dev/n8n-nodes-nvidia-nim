@@ -59,6 +59,7 @@
 	"devDependencies": {
 		"@n8n/ai-node-sdk": "1.5.5",
 		"@n8n/node-cli": "1.5.5",
+		"auto-changelog": "2.7.0",
 		"eslint": "10.16.0",
 		"n8n-workflow": "3.5.3",
 		"prettier": "3.10.2",
@@ -68,5 +69,9 @@
 	"peerDependencies": {
 		"@n8n/ai-node-sdk": "*",
 		"n8n-workflow": "*"
+	},
+	"auto-changelog": {
+		"commitLimit": false,
+		"ignoreCommitPattern": "^(Merge pull request|Bump |Merge branch|Release )|\\[bot\\]"
 	}
 }
