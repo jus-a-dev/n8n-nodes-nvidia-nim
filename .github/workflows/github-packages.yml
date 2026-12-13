@@ -1,0 +1,55 @@
+# Mirrors each release to GitHub Packages so it shows in the repository's
+# "Packages" sidebar. The canonical package is published to npm by publish.yml
+# (n8n installs from npm). GitHub Packages only accepts scoped names, so the
+# mirror is published as @jus-a-dev/n8n-nodes-nvidia-nim-chat-model.
+#
+# Run it by hand for an existing tag: Actions > GitHub Packages > Run workflow.
+
+name: GitHub Packages
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to publish, e.g. 0.1.0'
+        required: true
+
+jobs:
+  publish:
+    name: Publish to GitHub Packages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@jus-a-dev'
+
+      - run: npm ci --ignore-scripts
+
+      - name: Build
+        run: npm run build
+
+      - name: Rename for GitHub Packages
+        # Provenance is an npm-registry feature; the npm package already has it.
+        run: |
+          npm pkg set name=@jus-a-dev/n8n-nodes-nvidia-nim-chat-model \
+            publishConfig.registry=https://npm.pkg.github.com \
+            publishConfig.provenance=false
+
+      - name: Publish
+        # --ignore-scripts skips prepublishOnly, which blocks plain `npm publish`.
+        run: npm publish --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
