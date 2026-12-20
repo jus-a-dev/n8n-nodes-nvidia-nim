@@ -57,12 +57,12 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/ai-node-sdk": "1.5.5",
-		"@n8n/node-cli": "1.5.5",
+		"@n8n/ai-node-sdk": "1.7.1",
+		"@n8n/node-cli": "1.7.1",
 		"auto-changelog": "2.7.0",
-		"eslint": "10.16.0",
-		"n8n-workflow": "3.5.3",
-		"prettier": "3.10.2",
+		"eslint": "10.17.0",
+		"n8n-workflow": "3.6.2",
+		"prettier": "3.10.3",
 		"release-it": "^21.1.0",
 		"typescript": "5.9.3"
 	},
